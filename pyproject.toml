@@ -24,6 +24,13 @@ dependencies = [
     "jupyter>=1.1.1",
     "torch>=2.11.0",
     "torchvision>=0.22.0",
+    "fastapi>=0.168.1",
+    "uvicorn>=0.57.0",
+    "sqlalchemy>=2.1.10",
+    "alembic>=1.20.1",
+    "pydantic-settings>=2.16.4",
+    "python-jose[cryptography]>=3.5.0",
+    "passlib[bcrypt]>=1.9.6",
 ]
 
 [dependency-groups]
