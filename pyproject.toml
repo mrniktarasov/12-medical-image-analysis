@@ -31,6 +31,8 @@ dependencies = [
     "pydantic-settings>=2.16.4",
     "python-jose[cryptography]>=3.5.0",
     "passlib[bcrypt]>=1.9.6",
+    "python-multipart>=0.0.20",
+    "asyncpg>=0.32.0",
 ]
 
 [dependency-groups]

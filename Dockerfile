@@ -20,7 +20,7 @@ RUN apt-get update \
 RUN groupadd --system med_user \
     && useradd --system --gid med_user --create-home --home-dir /home/med_user med_user
 
-WORKDIR /app
+WORKDIR /srv
 
 COPY --from=builder /opt/venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH" \
