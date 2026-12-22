@@ -13,15 +13,15 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password(password: str) -> str:
     """Возвращает bcrypt-хеш пароля. В базе хранится только он."""
-    try:
-        return pwd_context.verify(password, password_hash)
-    except ValueError:  # пароль длиннее 72 байт bcrypt не принимает
-        return False
+    return pwd_context.hash(password)
 
 
 def verify_password(password: str, password_hash: str) -> bool:
     """Проверяет, что пароль соответствует хешу из базы."""
-    return pwd_context.verify(password, password_hash)
+    try:
+        return pwd_context.verify(password, password_hash)
+    except ValueError:  # пароль длиннее 72 байт bcrypt не принимает
+        return False
 
 
 def create_access_token(user_id: int) -> str:
