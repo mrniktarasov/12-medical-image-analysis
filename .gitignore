@@ -222,6 +222,9 @@ data/*
 !data/metadata.csv
 !data/splits.csv
 kaggle.json
-notebooks/data
+CheckPoint_2/data
+CheckPoint_2/cache
+CheckPoint_2/augmented
+CheckPoint_2/hashes.csv
 # Mac system files
 .DS_Store

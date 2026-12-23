@@ -7,7 +7,7 @@ dl_baseline.ipynb: по 6 900 снимков на класс из train (seed 42
 Результат: oct_284.zip в корне проекта. Его нужно загрузить в Google Диск в папку
 «Мой диск/oct_project».
 
-Запуск из корня проекта:  uv run python src/make_oct_284.py
+Запуск из корня проекта:  uv run python shared/make_oct_284.py
 """
 import os
 import zipfile
