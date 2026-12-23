@@ -14,8 +14,8 @@ class PredictionRead(BaseModel):
 
     id: int
     predicted_class: OCTClass
-    confidence: float = Field(ge=0, le=1, description="Вероятность предсказанного класса")
-    probabilities: dict[OCTClass, float] = Field(description="Вероятности всех четырёх классов")
+    confidence: float = Field(ge=0, le=1, description="Уверенность модели в предсказанном классе")
+    probabilities: dict[OCTClass, float] = Field(description="Уверенность модели по каждому из четырёх классов (softmax)")
     model_version: str
     created_at: datetime
 

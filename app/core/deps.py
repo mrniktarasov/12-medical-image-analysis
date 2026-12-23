@@ -17,14 +17,21 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
 async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: SessionDep) -> User:
     """Находит пользователя по токену. Ошибка 401, если токен неверный или просрочен."""
+    invalid_token = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Неверный или просроченный токен",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
     user_id = decode_access_token(token)
-    user = await get_user_by_id(db, user_id) if user_id is not None else None
+
+    if user_id is None:
+        raise invalid_token
+
+    user = await get_user_by_id(db, user_id)
+
     if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Неверный или просроченный токен",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+        raise invalid_token
+
     return user
 
 
@@ -32,6 +39,7 @@ async def get_current_active_user(user: Annotated[User, Depends(get_current_user
     """Пропускает только активного пользователя. Ошибка 403, если он отключён."""
     if not user.is_active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Пользователь отключён")
+
     return user
 
 

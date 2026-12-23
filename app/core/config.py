@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     app_port: int
     secret_key: str
     access_token_expire_minutes: int
+    jwt_algorithm: str = "HS256"
+    model_name: str = "ResNet-50"
 
     # Postgres
     postgres_user: str

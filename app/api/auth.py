@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.exc import IntegrityError
 
-from app.api.deps import SessionDep
+from app.core.deps import SessionDep
 from app.core.security import create_access_token, hash_password, verify_password
 from app.db.crud import create_user, get_user_by_username
 from app.db.models import User
@@ -40,12 +40,15 @@ async def register(data: UserCreate, db: SessionDep) -> User:
 async def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: SessionDep) -> Token:
     """Проверяет логин и пароль и выдаёт JWT."""
     user = await get_user_by_username(db, form.username)
+
     if user is None or not verify_password(form.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Неверный логин или пароль",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
     if not user.is_active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Пользователь отключён")
+
     return Token(access_token=create_access_token(user.id))

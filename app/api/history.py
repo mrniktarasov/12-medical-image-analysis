@@ -4,7 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, status
 
-from app.api.deps import CurrentUser, SessionDep
+from app.core.deps import CurrentUser, SessionDep
 from app.schemas.common import ErrorResponse
 from app.schemas.prediction import DeleteResult, HistoryPage, OCTClass
 

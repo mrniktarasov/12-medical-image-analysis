@@ -6,8 +6,6 @@ from passlib.context import CryptContext
 
 from app.core.config import settings
 
-ALGORITHM = "HS256"
-
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
@@ -27,13 +25,15 @@ def verify_password(password: str, password_hash: str) -> bool:
 def create_access_token(user_id: int) -> str:
     """Создаёт подписанный JWT с id пользователя и сроком действия."""
     expire = datetime.now(UTC) + timedelta(minutes=settings.access_token_expire_minutes)
-    return jwt.encode({"sub": str(user_id), "exp": expire}, settings.secret_key, algorithm=ALGORITHM)
+
+    return jwt.encode({"sub": str(user_id), "exp": expire}, settings.secret_key, algorithm=settings.jwt_algorithm)
 
 
 def decode_access_token(token: str) -> int | None:
     """Возвращает id пользователя или None, если токен неверный или просрочен."""
     try:
-        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
+        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])
+
         return int(payload["sub"])
     except (JWTError, KeyError, ValueError):
         return None
