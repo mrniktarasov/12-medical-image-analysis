@@ -2,7 +2,7 @@
 Скачивание набора Retinal OCT (Kermany et al., Mendeley Data v3) в data/raw/OCT.
 
 Запуск из корня репозитория:
-    uv run python src/download_data.py
+    uv run python shared/download_data.py
 
 Что делает скрипт:
 1. Скачивает архив ZhangLabData.zip (8,4 ГБ) с Mendeley Data.
@@ -26,10 +26,10 @@ from pathlib import Path
 
 from tqdm import tqdm
 
-# Добавляем корень репозитория в путь поиска, чтобы `from src import config`
+# Добавляем корень репозитория в путь поиска, чтобы `from shared import config`
 # работал при запуске скрипта из терминала.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src import config  # noqa: E402
+from shared import config  # noqa: E402
 
 # Прямая ссылка на ZhangLabData.zip со страницы https://data.mendeley.com/datasets/rscbjbr9sj/3
 URL = ("https://data.mendeley.com/public-files/datasets/rscbjbr9sj/files/"

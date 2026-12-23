@@ -2,7 +2,7 @@
 Общие настройки проекта: пути к данным, seed и список классов.
 
 Использование:
-    from src import config
+    from shared import config
     config.DATA_OCT   # папка со снимками
 
 Все пути строятся от корня репозитория, поэтому одинаково работают
@@ -15,7 +15,7 @@ DATA_RAW = ROOT / "data" / "raw"                # сырые данные (не 
 DATA_OCT = DATA_RAW / "OCT"                     # снимки: OCT/{train,test}/{класс}/*.jpeg
 META = ROOT / "data" / "metadata.csv"           # таблица всех снимков (хранится в git)
 SPLITS = ROOT / "data" / "splits.csv"           # разбиение train/val/test (хранится в git)
-HASHES = ROOT / "data" / "hashes.csv"           # MD5 и phash снимков (кэш, не хранится в git)
+HASHES = ROOT / "CheckPoint_2" / "hashes.csv"   # MD5 и phash снимков (кэш этапа 2)
 FIGURES = ROOT / "reports" / "figures"          # графики для отчёта
 
 SEED = 42                                       # единый seed для воспроизводимости
