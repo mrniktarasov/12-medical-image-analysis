@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.core.deps import SessionDep
 from app.core.security import create_access_token, hash_password, verify_password
-from app.db.crud import create_user, get_user_by_username
+from app.db.users import create_user, get_user_by_username
 from app.db.models import User
 from app.schemas.auth import Token, UserCreate, UserRead
 from app.schemas.common import ErrorResponse

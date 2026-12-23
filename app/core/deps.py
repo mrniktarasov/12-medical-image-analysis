@@ -6,7 +6,7 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import decode_access_token
-from app.db.crud import get_user_by_id
+from app.db.users import get_user_by_id
 from app.db.models import User
 from app.db.session import get_session
 
