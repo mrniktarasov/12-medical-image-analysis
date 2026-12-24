@@ -6,15 +6,25 @@ from fastapi import APIRouter, File, HTTPException, UploadFile, status
 from app.core.deps import CurrentUser, SessionDep
 from app.schemas.common import ErrorResponse
 from app.schemas.prediction import PredictionRead
+import asyncio
+
+from app.db.predictions import create_prediction
+from app.services.inference import load_model, predict_image
 
 router = APIRouter(tags=["forward"])
 
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
+weights_path = "CheckPoint_3/best_retina_resnet50_no_aug_v2.pth"
+
+model = load_model(weights_path)
+model_version = "resnet50_no_aug_v2"
+
 
 @router.post(
     "/forward",
     response_model=PredictionRead,
+    status_code=201,
     responses={
         400: {"model": ErrorResponse, "description": "Файл не является снимком JPEG, PNG или WebP"},
         401: {"model": ErrorResponse, "description": "Нет токена или он неверный"},
@@ -30,5 +40,21 @@ async def forward(
     if image.content_type not in ALLOWED_TYPES:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Нужен снимок в формате JPEG, PNG или WebP")
 
-    # TODO (Василий): запустить модель и сохранить результат через create_prediction
-    raise HTTPException(status_code=status.HTTP_501_NOT_IMPLEMENTED, detail="Модель ещё не подключена")
+    image_bytes = await image.read()
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail='Файл пустой')
+
+    result = predict_image(model, image_bytes) # импортировали с файла инференс
+
+    # сохраняем результат предсказания в базу данных и возвращаем созданную запись
+    return await create_prediction(
+        db=db,
+        user_id=user.id,
+        image=image_bytes,
+        content_type=image.content_type,
+        model_version=model_version,
+        **result, # predicted_class, confidence, probabilities
+    )       
+
+
+

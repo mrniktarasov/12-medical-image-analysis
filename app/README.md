@@ -57,6 +57,7 @@ curl http://localhost:8000/health
 
 # Загрузка изображения на инференс
 curl -X POST http://localhost:8000/forward \
+  -H "Authorization: Bearer <YOUR_JWT_TOKEN>" \
   -F "image=@/path/to/image.jpeg"
 ```
 
@@ -83,4 +84,12 @@ app/
 ├── services/        # бизнес-логика и инференс
 ├── db/              # SQLAlchemy и CRUD
 └── core/            # конфиг, безопасность, Depends
+```
+
+## Тесты
+
+Локальный запуск автотестов:
+
+```bash
+pytest -v
 ```
