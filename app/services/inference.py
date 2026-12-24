@@ -37,7 +37,6 @@ def load_model(checkpoint_path):
             weights_only=True
         )
     )
-
     model = model.to(device)
     model.eval()
     return model

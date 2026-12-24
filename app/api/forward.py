@@ -7,7 +7,6 @@ from app.core.deps import CurrentUser, SessionDep
 from app.schemas.common import ErrorResponse
 from app.schemas.prediction import PredictionRead
 import asyncio
-from pathlib import Path
 
 from app.db.predictions import create_prediction
 from app.services.inference import load_model, predict_image
@@ -16,11 +15,9 @@ router = APIRouter(tags=["forward"])
 
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
-docker_weights = Path("app/weights/best_retina_resnet50_no_aug_v2.pth")
-local_weights = Path("CheckPoint_3/best_retina_resnet50_no_aug_v2.pth")
-check_path = str(docker_weights if docker_weights.exists() else local_weights)
+weights_path = "CheckPoint_3/best_retina_resnet50_no_aug_v2.pth"
 
-model = load_model(check_path)
+model = load_model(weights_path)
 model_version = "resnet50_no_aug_v2"
 
 
