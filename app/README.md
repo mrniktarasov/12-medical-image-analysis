@@ -24,6 +24,13 @@ docker compose up --build -d
 bash start.sh -d
 ```
 
+После первого запуска и при изменении схемы базы данных
+необходимо применить миграции Alembic:
+
+```bash
+docker compose exec app alembic upgrade head
+```
+
 Остановка:
 
 ```bash
@@ -32,7 +39,7 @@ docker compose down
 
 Переменные окружения берутся из `.env` в корне проекта (образец — `.env.example`).
 
-Веса модели не копируются в Docker-образ: файл `CheckPoint_3/best_retina_resnet50_no_aug_v2.pth` монтируется в контейнер как `/srv/app/weights/best_retina_resnet50_no_aug_v2.pth`.
+Веса модели не копируются в Docker-образ: файл `CheckPoint_3/best_retina_resnet50_no_aug_v2.pth` монтируется в контейнер как `/srv/CheckPoint_3/best_retina_resnet50_no_aug_v2.pth`.
 
 ## Где развёрнуто
 

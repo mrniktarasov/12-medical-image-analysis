@@ -24,7 +24,7 @@ services:
     ports:
       - "${APP_PORT}:${APP_PORT}"
     volumes:
-      - ./CheckPoint_3/best_retina_resnet50_no_aug_v2.pth:/srv/app/weights/best_retina_resnet50_no_aug_v2.pth:ro
+      - ./CheckPoint_3/best_retina_resnet50_no_aug_v2.pth:/srv/CheckPoint_3/best_retina_resnet50_no_aug_v2.pth:ro
     environment:
       APP_PORT: ${APP_PORT}
       SECRET_KEY: ${SECRET_KEY}

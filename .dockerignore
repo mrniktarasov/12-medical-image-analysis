@@ -2,3 +2,6 @@
 !app/
 !app/**
 !requirements.txt
+!alembic.ini
+!migrations/
+!migrations/**
