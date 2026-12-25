@@ -27,6 +27,8 @@ ENV PATH="/opt/venv/bin:$PATH" \
     APP_PORT=8000
 
 COPY --chown=med_user:med_user app ./app
+COPY --chown=med_user:med_user migrations ./migrations
+COPY --chown=med_user:med_user alembic.ini ./alembic.ini
 
 USER med_user
 

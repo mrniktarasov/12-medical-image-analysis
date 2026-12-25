@@ -35,7 +35,7 @@ async def get_history(
     items = await get_predictions(
         db=db,
         user_id=user.id,
-        class_name=class_name.value if class_name else None,
+        class_name=class_name,
         from_date=from_date,
         to_date=to_date,
         limit=limit,
